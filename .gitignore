@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+
+# Data and model artifacts
+data/
+models/
+logs/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
