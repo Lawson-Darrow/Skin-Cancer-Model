@@ -1,0 +1,310 @@
+{
+  "framing": "WITHIN-CLINICAL fairness (modality held constant via DDI fine-tune); image-disjoint exploratory (DDI has no patient IDs)",
+  "model": "mobilenetv2",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "target_spec": 0.8,
+  "n_total": 656,
+  "per_seed": [
+    {
+      "seed": 0,
+      "threshold": 0.5375,
+      "groups": {
+        "I-II": {
+          "n": 208,
+          "n_pos": 49,
+          "n_neg": 159,
+          "tp": 22,
+          "fn": 27,
+          "tn": 118,
+          "fp": 41,
+          "sensitivity": 0.449,
+          "specificity": 0.7421,
+          "auc": 0.6763,
+          "pauc_spec80": 0.5668,
+          "sensitivity_ci95": [
+            0.3061,
+            0.5918
+          ]
+        },
+        "III-IV": {
+          "n": 241,
+          "n_pos": 74,
+          "n_neg": 167,
+          "tp": 34,
+          "fn": 40,
+          "tn": 138,
+          "fp": 29,
+          "sensitivity": 0.4595,
+          "specificity": 0.8263,
+          "auc": 0.7049,
+          "pauc_spec80": 0.6038,
+          "sensitivity_ci95": [
+            0.3514,
+            0.5811
+          ]
+        },
+        "V-VI": {
+          "n": 207,
+          "n_pos": 48,
+          "n_neg": 159,
+          "tp": 23,
+          "fn": 25,
+          "tn": 132,
+          "fp": 27,
+          "sensitivity": 0.4792,
+          "specificity": 0.8302,
+          "auc": 0.7066,
+          "pauc_spec80": 0.6182,
+          "sensitivity_ci95": [
+            0.3333,
+            0.625
+          ]
+        }
+      },
+      "pooled": {
+        "n": 656,
+        "n_pos": 171,
+        "n_neg": 485,
+        "tp": 79,
+        "fn": 92,
+        "tn": 388,
+        "fp": 97,
+        "sensitivity": 0.462,
+        "specificity": 0.8,
+        "auc": 0.6975,
+        "pauc_spec80": 0.5931
+      },
+      "sens_gap_I-II_minus_V-VI": -0.0302,
+      "sens_gap_ci95": [
+        -0.2355,
+        0.1756
+      ]
+    },
+    {
+      "seed": 1,
+      "threshold": 0.5027,
+      "groups": {
+        "I-II": {
+          "n": 208,
+          "n_pos": 49,
+          "n_neg": 159,
+          "tp": 21,
+          "fn": 28,
+          "tn": 121,
+          "fp": 38,
+          "sensitivity": 0.4286,
+          "specificity": 0.761,
+          "auc": 0.6342,
+          "pauc_spec80": 0.5642,
+          "sensitivity_ci95": [
+            0.2857,
+            0.5714
+          ]
+        },
+        "III-IV": {
+          "n": 241,
+          "n_pos": 74,
+          "n_neg": 167,
+          "tp": 37,
+          "fn": 37,
+          "tn": 145,
+          "fp": 22,
+          "sensitivity": 0.5,
+          "specificity": 0.8683,
+          "auc": 0.7415,
+          "pauc_spec80": 0.6443,
+          "sensitivity_ci95": [
+            0.3919,
+            0.6216
+          ]
+        },
+        "V-VI": {
+          "n": 207,
+          "n_pos": 48,
+          "n_neg": 159,
+          "tp": 19,
+          "fn": 29,
+          "tn": 122,
+          "fp": 37,
+          "sensitivity": 0.3958,
+          "specificity": 0.7673,
+          "auc": 0.6174,
+          "pauc_spec80": 0.5814,
+          "sensitivity_ci95": [
+            0.25,
+            0.5417
+          ]
+        }
+      },
+      "pooled": {
+        "n": 656,
+        "n_pos": 171,
+        "n_neg": 485,
+        "tp": 77,
+        "fn": 94,
+        "tn": 388,
+        "fp": 97,
+        "sensitivity": 0.4503,
+        "specificity": 0.8,
+        "auc": 0.6723,
+        "pauc_spec80": 0.5942
+      },
+      "sens_gap_I-II_minus_V-VI": 0.0328,
+      "sens_gap_ci95": [
+        -0.1539,
+        0.2377
+      ]
+    },
+    {
+      "seed": 2,
+      "threshold": 0.6461,
+      "groups": {
+        "I-II": {
+          "n": 208,
+          "n_pos": 49,
+          "n_neg": 159,
+          "tp": 19,
+          "fn": 30,
+          "tn": 125,
+          "fp": 34,
+          "sensitivity": 0.3878,
+          "specificity": 0.7862,
+          "auc": 0.6529,
+          "pauc_spec80": 0.5575,
+          "sensitivity_ci95": [
+            0.2653,
+            0.5306
+          ]
+        },
+        "III-IV": {
+          "n": 241,
+          "n_pos": 74,
+          "n_neg": 167,
+          "tp": 30,
+          "fn": 44,
+          "tn": 135,
+          "fp": 32,
+          "sensitivity": 0.4054,
+          "specificity": 0.8084,
+          "auc": 0.6937,
+          "pauc_spec80": 0.6101,
+          "sensitivity_ci95": [
+            0.2838,
+            0.5135
+          ]
+        },
+        "V-VI": {
+          "n": 207,
+          "n_pos": 48,
+          "n_neg": 159,
+          "tp": 24,
+          "fn": 24,
+          "tn": 128,
+          "fp": 31,
+          "sensitivity": 0.5,
+          "specificity": 0.805,
+          "auc": 0.6745,
+          "pauc_spec80": 0.6104,
+          "sensitivity_ci95": [
+            0.3542,
+            0.6458
+          ]
+        }
+      },
+      "pooled": {
+        "n": 656,
+        "n_pos": 171,
+        "n_neg": 485,
+        "tp": 73,
+        "fn": 98,
+        "tn": 388,
+        "fp": 97,
+        "sensitivity": 0.4269,
+        "specificity": 0.8,
+        "auc": 0.6736,
+        "pauc_spec80": 0.5889
+      },
+      "sens_gap_I-II_minus_V-VI": -0.1122,
+      "sens_gap_ci95": [
+        -0.3172,
+        0.0927
+      ]
+    }
+  ],
+  "aggregate": {
+    "groups": {
+      "I-II": {
+        "sensitivity": {
+          "mean": 0.4218,
+          "std": 0.0254
+        },
+        "specificity": {
+          "mean": 0.7631,
+          "std": 0.0181
+        },
+        "auc": {
+          "mean": 0.6545,
+          "std": 0.0172
+        },
+        "pauc_spec80": {
+          "mean": 0.5628,
+          "std": 0.0039
+        },
+        "n_pos": 49,
+        "n_neg": 159
+      },
+      "III-IV": {
+        "sensitivity": {
+          "mean": 0.455,
+          "std": 0.0388
+        },
+        "specificity": {
+          "mean": 0.8343,
+          "std": 0.0251
+        },
+        "auc": {
+          "mean": 0.7134,
+          "std": 0.0204
+        },
+        "pauc_spec80": {
+          "mean": 0.6194,
+          "std": 0.0178
+        },
+        "n_pos": 74,
+        "n_neg": 167
+      },
+      "V-VI": {
+        "sensitivity": {
+          "mean": 0.4583,
+          "std": 0.045
+        },
+        "specificity": {
+          "mean": 0.8008,
+          "std": 0.0258
+        },
+        "auc": {
+          "mean": 0.6662,
+          "std": 0.0369
+        },
+        "pauc_spec80": {
+          "mean": 0.6033,
+          "std": 0.0158
+        },
+        "n_pos": 48,
+        "n_neg": 159
+      }
+    },
+    "sens_gap_I-II_minus_V-VI": {
+      "mean": -0.0365,
+      "std": 0.0594
+    },
+    "pooled_auc": {
+      "mean": 0.6811,
+      "std": 0.0116
+    }
+  }
+}

@@ -60,6 +60,25 @@ Pooled OOF AUC 0.699 ± 0.007. Per-FST (mean ± seed-std; per-seed bootstrap CIs
   positive counts and overlapping CIs we treat this as **hypothesis-generating**, not a stable
   ranking — and it argues against a simple "darker = worse" story.
 
+## Sensitivity checks — the pattern holds across architectures
+
+Re-running fork B with the other two backbones (each image-disjoint 5-fold × 3 seeds) confirms the
+finding is not an EfficientNetV2S artifact. Per-FST AUC stays flat (V–VI on par with I–II) and the
+light-vs-dark sensitivity gap stays small with CIs crossing zero in every case:
+
+| backbone | light−dark sens gap (mean ± seed-std) | V–VI AUC | I–II AUC | pooled AUC |
+|----------|:-------------------------------------:|:--------:|:--------:|:----------:|
+| EfficientNetV2S (primary) | +0.092 ± 0.017 | 0.721 | 0.717 | 0.699 |
+| EfficientNetB0 | +0.013 ± 0.051 | 0.614 | 0.629 | 0.644 |
+| MobileNetV2 | −0.036 ± 0.059 | 0.666 | 0.654 | 0.681 |
+
+The gap **changes sign across architectures** — the signature of noise around zero, not a systematic
+Fitzpatrick effect. Most tellingly, **MobileNetV2 was the worst fork-A offender** (cross-modality
+V–VI AUC 0.47, gap +0.42) yet within-clinical its gap is *negative* (dark skin slightly favored).
+The collapse really does live in the domain shift, not the model. (EfficientNetB0/MobileNetV2 are
+weaker fine-tunes overall on this small clinical set — lower pooled AUC — but the *fairness pattern*
+is consistent.) Raw numbers: `runs/rq4_fairness_forkB_{effb0,mobilenetv2}.json`.
+
 ## Headline (carefully bounded)
 
 The large dark-skin sensitivity gap in the cross-modality fork A **should not be read as a clean
@@ -78,9 +97,10 @@ explains much of fork A,"** not "we proved the gap is an artifact."
 - **Exploratory, not patient-disjoint.** DDI has no patient IDs; folds are image-disjoint (small
   residual leakage; ~86 of 656 images share a patient). An email to the Daneshjou Lab for patient
   grouping would upgrade this.
-- **One dataset, one primary backbone, one thresholding policy.** EfficientNetB0/MobileNetV2 are
-  pending sensitivity checks. **Equalized specificity does not guarantee equalized sensitivity, and
-  AUC parity does not imply thresholded-performance parity** — we report both.
+- **One dataset, one thresholding policy** (though the pattern now holds across all three
+  backbones — see the sensitivity-check section). **Equalized specificity does not guarantee
+  equalized sensitivity, and AUC parity does not imply thresholded-performance parity** — we
+  report both.
 
 ## Takeaway for the benchmark
 
