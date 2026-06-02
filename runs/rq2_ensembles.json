@@ -1,0 +1,173 @@
+{
+  "k": 3,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "units": {
+    "single": {
+      "auc": {
+        "mean": 0.9307,
+        "std": 0.0038
+      },
+      "balacc": {
+        "mean": 0.8298,
+        "std": 0.0077
+      },
+      "sens": {
+        "mean": 0.7833,
+        "std": 0.0089
+      },
+      "spec": {
+        "mean": 0.8763,
+        "std": 0.0087
+      },
+      "ece_raw": {
+        "mean": 0.0576,
+        "std": 0.029
+      },
+      "ece_ts": {
+        "mean": 0.0308,
+        "std": 0.0053
+      },
+      "brier_raw": {
+        "mean": 0.0786,
+        "std": 0.0061
+      },
+      "brier_ts": {
+        "mean": 0.0748,
+        "std": 0.0023
+      },
+      "nll_raw": {
+        "mean": 0.255,
+        "std": 0.0258
+      },
+      "nll_ts": {
+        "mean": 0.2311,
+        "std": 0.0057
+      },
+      "temp": {
+        "mean": 0.65,
+        "std": 0.177
+      },
+      "diversity": {}
+    },
+    "kfold": {
+      "auc": {
+        "mean": 0.9317,
+        "std": 0.0015
+      },
+      "balacc": {
+        "mean": 0.835,
+        "std": 0.0125
+      },
+      "sens": {
+        "mean": 0.8214,
+        "std": 0.0772
+      },
+      "spec": {
+        "mean": 0.8485,
+        "std": 0.0525
+      },
+      "ece_raw": {
+        "mean": 0.0564,
+        "std": 0.0076
+      },
+      "ece_ts": {
+        "mean": 0.0216,
+        "std": 0.0037
+      },
+      "brier_raw": {
+        "mean": 0.0765,
+        "std": 0.0008
+      },
+      "brier_ts": {
+        "mean": 0.0732,
+        "std": 0.0004
+      },
+      "nll_raw": {
+        "mean": 0.2527,
+        "std": 0.0038
+      },
+      "nll_ts": {
+        "mean": 0.2307,
+        "std": 0.0014
+      },
+      "temp": {
+        "mean": 0.634,
+        "std": 0.0399
+      },
+      "diversity": {
+        "prob_variance": 0.0024,
+        "pairwise_absdiff": 0.0592,
+        "pairwise_corr": 0.9306,
+        "disagreement": 0.0887,
+        "q_statistic": 0.9619,
+        "double_fault": 0.125
+      },
+      "auc_delta_vs_single_ci95": [
+        -0.0031,
+        0.0053
+      ]
+    },
+    "heterogeneous": {
+      "auc": {
+        "mean": 0.937,
+        "std": 0.0014
+      },
+      "balacc": {
+        "mean": 0.8464,
+        "std": 0.0103
+      },
+      "sens": {
+        "mean": 0.8143,
+        "std": 0.0364
+      },
+      "spec": {
+        "mean": 0.8785,
+        "std": 0.0191
+      },
+      "ece_raw": {
+        "mean": 0.0897,
+        "std": 0.0278
+      },
+      "ece_ts": {
+        "mean": 0.0225,
+        "std": 0.0018
+      },
+      "brier_raw": {
+        "mean": 0.0806,
+        "std": 0.0053
+      },
+      "brier_ts": {
+        "mean": 0.071,
+        "std": 0.0004
+      },
+      "nll_raw": {
+        "mean": 0.2744,
+        "std": 0.0233
+      },
+      "nll_ts": {
+        "mean": 0.2226,
+        "std": 0.0014
+      },
+      "temp": {
+        "mean": 0.458,
+        "std": 0.1036
+      },
+      "diversity": {
+        "prob_variance": 0.0076,
+        "pairwise_absdiff": 0.1107,
+        "pairwise_corr": 0.8412,
+        "disagreement": 0.1437,
+        "q_statistic": 0.8881,
+        "double_fault": 0.1012
+      },
+      "auc_delta_vs_single_ci95": [
+        -0.0011,
+        0.014
+      ]
+    }
+  }
+}
