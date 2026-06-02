@@ -150,11 +150,17 @@ def evaluate_model(model_path: Path, model_name: str, cfg: TrainingConfig, tta: 
     predict_seconds = time.perf_counter() - predict_start
     fpr, tpr, _ = roc_curve(y_true, y_prob)
     roc_auc = auc(fpr, tpr)
-    thresholds = roc_curve(y_true, y_prob)[2]
 
-    youden_j = tpr - fpr
-    best_idx = int(np.argmax(youden_j))
-    optimal_threshold = float(thresholds[best_idx])
+    # Select the operating threshold on the VALIDATION split, never on test.
+    # Choosing it from the test ROC contaminates every thresholded "optimal" metric.
+    val_df = split_df[split_df["split"] == "val"].copy()
+    val_metadata = None
+    if use_metadata:
+        val_metadata, _ = build_metadata_features(val_df, age_fill_value=age_fill_value)
+    val_true = val_df["label"].values.astype(np.int32)
+    val_prob = _predict_probabilities(model, val_df, val_metadata, cfg, model_name=model_name, tta=tta)
+    v_fpr, v_tpr, v_thr = roc_curve(val_true, val_prob)
+    optimal_threshold = float(v_thr[int(np.argmax(v_tpr - v_fpr))])
 
     default_metrics = _binary_metrics(y_true, y_prob, threshold=0.5)
     optimal_metrics = _binary_metrics(y_true, y_prob, threshold=optimal_threshold)
