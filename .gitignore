@@ -13,5 +13,11 @@ logs/
 runs/*
 !runs/rq*.json
 
+# DDI fold manifests carry per-image DDI labels/FST/disease. DDI's Research Use
+# Agreement forbids redistributing any portion of the dataset, so these stay local
+# (regenerate with bench/ddi_manifest.py). HAM-derived manifests are fine (CC BY-NC).
+manifests/ddi_folds_*.csv
+
 # Notebook checkpoints
 .ipynb_checkpoints/
+.gstack/

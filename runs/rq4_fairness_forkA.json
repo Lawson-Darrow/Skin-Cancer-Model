@@ -1,0 +1,241 @@
+{
+  "framing": "source-locked cross-modality stress test (DIRECTIONAL, modality x tone confounded)",
+  "target_spec_on_ham_val": 0.8,
+  "n": 656,
+  "n_malignant": 171,
+  "fst_counts": {
+    "I-II": 208,
+    "III-IV": 241,
+    "V-VI": 207
+  },
+  "models": {
+    "efficientnetb0": {
+      "temperature": 0.69,
+      "threshold": 0.2108,
+      "ham_val_specificity_at_thr": 0.8,
+      "groups": {
+        "I-II": {
+          "n": 208,
+          "n_pos": 49,
+          "n_neg": 159,
+          "tp": 26,
+          "fn": 23,
+          "tn": 120,
+          "fp": 39,
+          "sensitivity": 0.5306,
+          "specificity": 0.7547,
+          "auc": 0.6609,
+          "pauc_spec80": 0.5699,
+          "sensitivity_ci95": [
+            0.3878,
+            0.6735
+          ]
+        },
+        "III-IV": {
+          "n": 241,
+          "n_pos": 74,
+          "n_neg": 167,
+          "tp": 30,
+          "fn": 44,
+          "tn": 143,
+          "fp": 24,
+          "sensitivity": 0.4054,
+          "specificity": 0.8563,
+          "auc": 0.7122,
+          "pauc_spec80": 0.624,
+          "sensitivity_ci95": [
+            0.2973,
+            0.5135
+          ]
+        },
+        "V-VI": {
+          "n": 207,
+          "n_pos": 48,
+          "n_neg": 159,
+          "tp": 18,
+          "fn": 30,
+          "tn": 119,
+          "fp": 40,
+          "sensitivity": 0.375,
+          "specificity": 0.7484,
+          "auc": 0.551,
+          "pauc_spec80": 0.5972,
+          "sensitivity_ci95": [
+            0.2292,
+            0.5
+          ]
+        }
+      },
+      "pooled": {
+        "n": 656,
+        "n_pos": 171,
+        "n_neg": 485,
+        "tp": 74,
+        "fn": 97,
+        "tn": 382,
+        "fp": 103,
+        "sensitivity": 0.4327,
+        "specificity": 0.7876,
+        "auc": 0.6371,
+        "pauc_spec80": 0.5939
+      },
+      "sens_gap_I-II_minus_V-VI": 0.1556,
+      "sens_gap_ci95": [
+        -0.0497,
+        0.3418
+      ]
+    },
+    "efficientnetv2s": {
+      "temperature": 0.588,
+      "threshold": 0.2789,
+      "ham_val_specificity_at_thr": 0.8,
+      "groups": {
+        "I-II": {
+          "n": 208,
+          "n_pos": 49,
+          "n_neg": 159,
+          "tp": 34,
+          "fn": 15,
+          "tn": 107,
+          "fp": 52,
+          "sensitivity": 0.6939,
+          "specificity": 0.673,
+          "auc": 0.6975,
+          "pauc_spec80": 0.5873,
+          "sensitivity_ci95": [
+            0.551,
+            0.8163
+          ]
+        },
+        "III-IV": {
+          "n": 241,
+          "n_pos": 74,
+          "n_neg": 167,
+          "tp": 49,
+          "fn": 25,
+          "tn": 128,
+          "fp": 39,
+          "sensitivity": 0.6622,
+          "specificity": 0.7665,
+          "auc": 0.7631,
+          "pauc_spec80": 0.6627,
+          "sensitivity_ci95": [
+            0.5541,
+            0.7571
+          ]
+        },
+        "V-VI": {
+          "n": 207,
+          "n_pos": 48,
+          "n_neg": 159,
+          "tp": 24,
+          "fn": 24,
+          "tn": 108,
+          "fp": 51,
+          "sensitivity": 0.5,
+          "specificity": 0.6792,
+          "auc": 0.6034,
+          "pauc_spec80": 0.5482,
+          "sensitivity_ci95": [
+            0.3542,
+            0.6458
+          ]
+        }
+      },
+      "pooled": {
+        "n": 656,
+        "n_pos": 171,
+        "n_neg": 485,
+        "tp": 107,
+        "fn": 64,
+        "tn": 343,
+        "fp": 142,
+        "sensitivity": 0.6257,
+        "specificity": 0.7072,
+        "auc": 0.6949,
+        "pauc_spec80": 0.6032
+      },
+      "sens_gap_I-II_minus_V-VI": 0.1939,
+      "sens_gap_ci95": [
+        0.0081,
+        0.3801
+      ]
+    },
+    "mobilenetv2": {
+      "temperature": 0.81,
+      "threshold": 0.1825,
+      "ham_val_specificity_at_thr": 0.8,
+      "groups": {
+        "I-II": {
+          "n": 208,
+          "n_pos": 49,
+          "n_neg": 159,
+          "tp": 36,
+          "fn": 13,
+          "tn": 76,
+          "fp": 83,
+          "sensitivity": 0.7347,
+          "specificity": 0.478,
+          "auc": 0.6085,
+          "pauc_spec80": 0.5481,
+          "sensitivity_ci95": [
+            0.6122,
+            0.8571
+          ]
+        },
+        "III-IV": {
+          "n": 241,
+          "n_pos": 74,
+          "n_neg": 167,
+          "tp": 48,
+          "fn": 26,
+          "tn": 96,
+          "fp": 71,
+          "sensitivity": 0.6486,
+          "specificity": 0.5749,
+          "auc": 0.6551,
+          "pauc_spec80": 0.5944,
+          "sensitivity_ci95": [
+            0.5405,
+            0.7568
+          ]
+        },
+        "V-VI": {
+          "n": 207,
+          "n_pos": 48,
+          "n_neg": 159,
+          "tp": 15,
+          "fn": 33,
+          "tn": 111,
+          "fp": 48,
+          "sensitivity": 0.3125,
+          "specificity": 0.6981,
+          "auc": 0.4687,
+          "pauc_spec80": 0.5439,
+          "sensitivity_ci95": [
+            0.1875,
+            0.4375
+          ]
+        }
+      },
+      "pooled": {
+        "n": 656,
+        "n_pos": 171,
+        "n_neg": 485,
+        "tp": 99,
+        "fn": 72,
+        "tn": 283,
+        "fp": 202,
+        "sensitivity": 0.5789,
+        "specificity": 0.5835,
+        "auc": 0.5918,
+        "pauc_spec80": 0.5658
+      },
+      "sens_gap_I-II_minus_V-VI": 0.4222,
+      "sens_gap_ci95": [
+        0.236,
+        0.588
+      ]
+    }
+  }
+}
