@@ -9,7 +9,7 @@ import pandas as pd
 import tensorflow as tf
 
 from .config import TrainingConfig, ensure_project_dirs
-from .data_loader import _apply_imagenet_normalization, _decode_and_resize
+from .data_loader import _decode_and_resize, get_preprocess_fn
 
 
 def _load_test_split(cfg: TrainingConfig) -> pd.DataFrame:
@@ -29,6 +29,7 @@ def _representative_dataset(
     paths: np.ndarray,
     labels: np.ndarray,
     image_size: int,
+    preprocess_fn,
     max_samples: int = 200,
 ):
     del labels  # labels are not used by representative generator
@@ -36,7 +37,7 @@ def _representative_dataset(
     for path in sample_paths:
         tensor_path = tf.convert_to_tensor(path)
         image, _ = _decode_and_resize(tensor_path, tf.constant(0.0), image_size)
-        image, _ = _apply_imagenet_normalization(image, tf.constant(0.0))
+        image = preprocess_fn(image)
         image = tf.expand_dims(image, axis=0)
         yield [image]
 
@@ -95,7 +96,7 @@ def export_tflite(model_path: Path, model_name: str, cfg: TrainingConfig) -> Non
             tf.constant(0.0),
             cfg.image_size,
         )
-        image, _ = _apply_imagenet_normalization(image, tf.constant(0.0))
+        image = get_preprocess_fn(model_name)(image)
         images.append(image.numpy())
     x_test = np.asarray(images, dtype=np.float32)
 
@@ -119,6 +120,7 @@ def export_tflite(model_path: Path, model_name: str, cfg: TrainingConfig) -> Non
         test_df["image_path"].values,
         labels,
         cfg.image_size,
+        get_preprocess_fn(model_name),
         max_samples=200,
     )
     converter_int8.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]

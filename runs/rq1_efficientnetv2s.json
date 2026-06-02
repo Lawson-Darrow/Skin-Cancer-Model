@@ -1,0 +1,193 @@
+{
+  "model": "efficientnetv2s",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_test_full": 897,
+  "n_test_leakable": 216,
+  "ci_note": "paired AUC-delta CI is conditional on the fixed test set / manifest / 3 seeds (shared test-row bootstrap); not a random-effects CI over seeds.",
+  "subsets": {
+    "full": {
+      "auc": {
+        "clean": {
+          "mean": 0.9159,
+          "std": 0.0022
+        },
+        "leaky": {
+          "mean": 0.9327,
+          "std": 0.0038
+        },
+        "delta": {
+          "mean": 0.0169,
+          "std": 0.0034
+        }
+      },
+      "acc": {
+        "clean": {
+          "mean": 0.7882,
+          "std": 0.0042
+        },
+        "leaky": {
+          "mean": 0.835,
+          "std": 0.0289
+        },
+        "delta": {
+          "mean": 0.0468,
+          "std": 0.0297
+        }
+      },
+      "sens": {
+        "clean": {
+          "mean": 0.9,
+          "std": 0.021
+        },
+        "leaky": {
+          "mean": 0.8714,
+          "std": 0.0325
+        },
+        "delta": {
+          "mean": -0.0286,
+          "std": 0.0535
+        }
+      },
+      "spec": {
+        "clean": {
+          "mean": 0.7675,
+          "std": 0.0066
+        },
+        "leaky": {
+          "mean": 0.8283,
+          "std": 0.0403
+        },
+        "delta": {
+          "mean": 0.0608,
+          "std": 0.045
+        }
+      },
+      "balacc": {
+        "clean": {
+          "mean": 0.8338,
+          "std": 0.0087
+        },
+        "leaky": {
+          "mean": 0.8498,
+          "std": 0.004
+        },
+        "delta": {
+          "mean": 0.0161,
+          "std": 0.0047
+        }
+      },
+      "ece": {
+        "clean": {
+          "mean": 0.1382,
+          "std": 0.0498
+        },
+        "leaky": {
+          "mean": 0.0887,
+          "std": 0.0197
+        },
+        "delta": {
+          "mean": -0.0495,
+          "std": 0.0414
+        }
+      },
+      "auc_delta_paired_ci95": [
+        0.0058,
+        0.028
+      ]
+    },
+    "leakable": {
+      "auc": {
+        "clean": {
+          "mean": 0.8069,
+          "std": 0.0055
+        },
+        "leaky": {
+          "mean": 0.8769,
+          "std": 0.0121
+        },
+        "delta": {
+          "mean": 0.07,
+          "std": 0.0083
+        }
+      },
+      "acc": {
+        "clean": {
+          "mean": 0.591,
+          "std": 0.0186
+        },
+        "leaky": {
+          "mean": 0.7022,
+          "std": 0.0581
+        },
+        "delta": {
+          "mean": 0.1111,
+          "std": 0.04
+        }
+      },
+      "sens": {
+        "clean": {
+          "mean": 0.8922,
+          "std": 0.0302
+        },
+        "leaky": {
+          "mean": 0.8971,
+          "std": 0.012
+        },
+        "delta": {
+          "mean": 0.0049,
+          "std": 0.0422
+        }
+      },
+      "spec": {
+        "clean": {
+          "mean": 0.4527,
+          "std": 0.0146
+        },
+        "leaky": {
+          "mean": 0.6126,
+          "std": 0.0894
+        },
+        "delta": {
+          "mean": 0.1599,
+          "std": 0.0749
+        }
+      },
+      "balacc": {
+        "clean": {
+          "mean": 0.6724,
+          "std": 0.0215
+        },
+        "leaky": {
+          "mean": 0.7548,
+          "std": 0.0398
+        },
+        "delta": {
+          "mean": 0.0824,
+          "std": 0.0211
+        }
+      },
+      "ece": {
+        "clean": {
+          "mean": 0.1598,
+          "std": 0.0408
+        },
+        "leaky": {
+          "mean": 0.1237,
+          "std": 0.0301
+        },
+        "delta": {
+          "mean": -0.0361,
+          "std": 0.028
+        }
+      },
+      "auc_delta_paired_ci95": [
+        0.0368,
+        0.1046
+      ]
+    }
+  }
+}
