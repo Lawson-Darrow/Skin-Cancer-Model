@@ -86,6 +86,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--head-epochs", type=int, default=4)
     ap.add_argument("--ft-epochs", type=int, default=16)
+    ap.add_argument("--save-model", action="store_true", help="save the trained Keras model (for RQ5 perturbation eval)")
     args = ap.parse_args()
 
     tf.keras.utils.set_random_seed(args.seed)
@@ -128,6 +129,8 @@ def main() -> None:
     # Predict val + test (order preserved -> aligns with frame rows) and write the contract table.
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.save_model:
+        model.save(out / "model.keras")
     rows = []
     for split, frame in (("val", va), ("test", te)):
         ds = make_dataset(frame, args.image_size, args.batch, preprocess, False, args.seed)

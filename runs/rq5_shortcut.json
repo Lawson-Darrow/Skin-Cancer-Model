@@ -1,0 +1,118 @@
+{
+  "framing": "test-time perturbation SENSITIVITY (OOD); not a reliance claim",
+  "n_test": 897,
+  "n_benign": 757,
+  "models": {
+    "efficientnetb0": {
+      "auc_full": 0.9332,
+      "auc_full_ci": [
+        0.9156,
+        0.9497
+      ],
+      "auc_center_only_zero": 0.8073,
+      "auc_center_only_zero_ci": [
+        0.7745,
+        0.8394
+      ],
+      "auc_periphery_only_zero": 0.8334,
+      "auc_periphery_only_zero_ci": [
+        0.7997,
+        0.8663
+      ],
+      "auc_center_only_mean": 0.8037,
+      "auc_center_only_mean_ci": [
+        0.7672,
+        0.8394
+      ],
+      "auc_periphery_only_mean": 0.8575,
+      "auc_periphery_only_mean_ci": [
+        0.8287,
+        0.8844
+      ],
+      "ink_shift_benign": -0.0387,
+      "ink_shift_ci": [
+        -0.0439,
+        -0.0336
+      ],
+      "ruler_shift_benign": 0.0151,
+      "ruler_shift_ci": [
+        0.0136,
+        0.0167
+      ]
+    },
+    "efficientnetv2s": {
+      "auc_full": 0.9282,
+      "auc_full_ci": [
+        0.9094,
+        0.947
+      ],
+      "auc_center_only_zero": 0.829,
+      "auc_center_only_zero_ci": [
+        0.793,
+        0.8641
+      ],
+      "auc_periphery_only_zero": 0.7757,
+      "auc_periphery_only_zero_ci": [
+        0.7307,
+        0.8186
+      ],
+      "auc_center_only_mean": 0.7644,
+      "auc_center_only_mean_ci": [
+        0.723,
+        0.8036
+      ],
+      "auc_periphery_only_mean": 0.7814,
+      "auc_periphery_only_mean_ci": [
+        0.7386,
+        0.8239
+      ],
+      "ink_shift_benign": -0.0056,
+      "ink_shift_ci": [
+        -0.0129,
+        0.0017
+      ],
+      "ruler_shift_benign": -0.0026,
+      "ruler_shift_ci": [
+        -0.0047,
+        -0.0004
+      ]
+    },
+    "mobilenetv2": {
+      "auc_full": 0.9205,
+      "auc_full_ci": [
+        0.899,
+        0.9397
+      ],
+      "auc_center_only_zero": 0.6352,
+      "auc_center_only_zero_ci": [
+        0.5879,
+        0.683
+      ],
+      "auc_periphery_only_zero": 0.5451,
+      "auc_periphery_only_zero_ci": [
+        0.4946,
+        0.5978
+      ],
+      "auc_center_only_mean": 0.8204,
+      "auc_center_only_mean_ci": [
+        0.7832,
+        0.8545
+      ],
+      "auc_periphery_only_mean": 0.678,
+      "auc_periphery_only_mean_ci": [
+        0.6328,
+        0.7239
+      ],
+      "ink_shift_benign": 0.0265,
+      "ink_shift_ci": [
+        0.0204,
+        0.0321
+      ],
+      "ruler_shift_benign": 0.0068,
+      "ruler_shift_ci": [
+        0.0057,
+        0.008
+      ]
+    }
+  }
+}
