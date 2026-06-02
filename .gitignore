@@ -11,7 +11,7 @@ logs/
 # Benchmark run outputs: keep only the small RQ1 result summaries, not per-run
 # predictions / logs / weights.
 runs/*
-!runs/rq1_*.json
+!runs/rq*.json
 
 # Notebook checkpoints
 .ipynb_checkpoints/
