@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "A Leakage-Controlled Benchmark for Skin-Lesion Classification"
+authors:
+  - family-names: "Darrow"
+    given-names: "Lawson"
+repository-code: "https://github.com/Lawson-Darrow/Skin-Cancer-Model"
+license: MIT
+version: "0.1.0"
+date-released: "2026-06-05"
+keywords:
+  - medical-imaging
+  - dermatology
+  - skin-lesion-classification
+  - evaluation-methodology
+  - fairness
+references:
+  - type: article
+    title: "The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions"
+    authors:
+      - family-names: "Tschandl"
+        given-names: "Philipp"
+    url: "https://arxiv.org/abs/1803.10417"
+    year: 2018
+  - type: article
+    title: "Disparities in dermatology AI performance on a diverse, curated clinical image set"
+    authors:
+      - family-names: "Daneshjou"
+        given-names: "Roxana"
+    url: "https://www.science.org/doi/10.1126/sciadv.abq6147"
+    year: 2022
